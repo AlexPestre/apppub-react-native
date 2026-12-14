@@ -5,62 +5,29 @@ code de parrainage dans le lien de destination.
 
 ---
 
-## Installation
+## Démarrage rapide
+
+**Première installation ? Suivez le [tutoriel pas à pas](TUTORIEL.md) (5 minutes).**
 
 ```bash
-npm install @apppub/react-native
-npm install @react-native-async-storage/async-storage   # recommandé
+npm install github:AlexPestre/apppub-react-native#v0.3.0
+npm install @react-native-async-storage/async-storage
 ```
 
-AsyncStorage est optionnel mais fortement conseillé : sans lui, l'identifiant de
-terminal est régénéré à chaque lancement, ce qui fausse le plafonnement de
-fréquence et le comptage d'utilisateurs uniques. Le SDK prévient dans la console
-et continue de fonctionner.
+```tsx
+import { start, AdBanner } from '@apppub/react-native';
 
----
+start('ap_…');                          // clé de la fiche de l'app sur apppub.fr
 
-## Configuration
-
-Une fois, au démarrage de l'application.
-
-```ts
-import { configure } from '@apppub/react-native';
-
-await configure({
-  sdkKey: 'ap_…',            // créé depuis l'app web AppPub
-  appId: 'rE7LNg…',          // App ID Back4App de l'app AppPub
-  restApiKey: '…',           // REST API key Back4App
-  serverUrl: 'https://api-pub.ap-ce.com', // le relais, jamais Back4App en dur
-
-  appVersion: '2.1.0',       // ciblage par version
-  country: 'FR',
-  language: 'fr-FR',
-  externalUserId: user?.id,  // doit correspondre au referrerId ReferralKit
-});
+<AdBanner placement="home_bottom" />
 ```
 
-Aucune de ces valeurs n'est un secret : le `sdkKey` et la REST API key sont
-conçus pour vivre dans un binaire mobile. Toute la logique sensible — sélection
-de campagne, budget, facturation — reste côté serveur.
-
-**`serverUrl` : toujours le relais `https://api-pub.ap-ce.com`.** Le jour où le
-backend change d'hébergeur, seule la destination du relais change, et les
-versions déjà publiées de l'app continuent de fonctionner.
-
-### Une requête par bannière
-
-Depuis la 0.2, la confirmation d'affichage accompagne la demande de bannière
-suivante au lieu de partir seule : une requête serveur par bannière au lieu de
-deux. Les confirmations en attente partent seules quand l'app passe en
-arrière-plan (le composant `AdBanner` s'en charge), au bout de 90 secondes, ou
-dès que 10 sont en attente.
-
-Options de `configure` : `batchImpressions: false` pour revenir à l'envoi
-immédiat (backend antérieur à la 0.2), `impressionFlushMs` pour changer le
-délai. `flushImpressions()` force l'envoi.
+Seule la clé SDK est demandée : le relais `https://api.apppub.fr`, l'App ID et
+la clé REST de la régie sont intégrés au SDK. `configure({ … })` reste
+disponible pour les réglages avancés, et les apps configurées avant la 0.3
+n'ont rien à changer.
 
 ---
-
 ## Affichage d'une bannière
 
 ```tsx
