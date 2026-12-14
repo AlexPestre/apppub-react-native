@@ -1,0 +1,37 @@
+{
+  "name": "@apppub/react-native",
+  "version": "0.2.0",
+  "private": true,
+  "description": "SDK AppPub pour React Native — bannières publicitaires avec injection du code de parrainage.",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "typecheck:core": "tsc --noEmit -p tsconfig.core.json",
+    "test": "tsc -p tsconfig.test.json && node .test-build/tests/run.js"
+  },
+  "peerDependencies": {
+    "react": ">=17",
+    "react-native": ">=0.68"
+  },
+  "peerDependenciesMeta": {
+    "@react-native-async-storage/async-storage": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.1",
+    "typescript": "^5.4.5"
+  },
+  "keywords": [
+    "apppub",
+    "ads",
+    "banner",
+    "referral",
+    "back4app",
+    "parse"
+  ]
+}
