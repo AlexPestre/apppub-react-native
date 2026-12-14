@@ -27,7 +27,15 @@ export class AppPubError extends Error {
   }
 }
 
-const DEFAULT_SERVER = 'https://parseapi.back4app.com';
+/**
+ * Valeurs publiques de la régie AppPub, communes à toutes les applications.
+ * Aucune n'est un secret : elles sont faites pour vivre dans un binaire.
+ * Le relais api.apppub.fr transmet au serveur actuel : ne jamais mettre
+ * l'adresse de l'hébergeur en dur.
+ */
+export const DEFAULT_APP_ID = 'rE7LNgVNZvT3LBrAbRNjRbTTVEFbxy65ErlvS8Qw';
+export const DEFAULT_REST_API_KEY = 'q66FVNcYHdHiW6o2eJ8aQgOPkg09WI1NdzGMEXAy';
+const DEFAULT_SERVER = 'https://api.apppub.fr';
 const DEFAULT_TIMEOUT = 5000;
 
 export class ParseClient {

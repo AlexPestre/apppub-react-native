@@ -1,6 +1,6 @@
 {
   "name": "@apppub/react-native",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "SDK AppPub pour React Native — bannières publicitaires avec injection du code de parrainage.",
   "main": "src/index.ts",

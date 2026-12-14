@@ -75,14 +75,36 @@ function detectPlatform(): Platform {
 }
 
 /**
- * Initialise le SDK. À appeler une fois, au démarrage de l'application.
+ * Démarre AppPub en une ligne, au lancement de l'application.
+ *
+ * @example
+ * ```ts
+ * await start('ap_…');
+ * ```
+ *
+ * La clé SDK se trouve sur apppub.fr, dans la fiche de l'application.
+ * `userId` sert au parrainage, `appVersion` au ciblage par version (facultatifs).
+ */
+export function start(
+  sdkKey: string,
+  options?: { userId?: string | null; appVersion?: string | null; debug?: boolean }
+): Promise<void> {
+  return configure({
+    sdkKey,
+    externalUserId: options?.userId ?? null,
+    appVersion: options?.appVersion ?? null,
+    debug: options?.debug ?? false,
+  });
+}
+
+/**
+ * Initialise le SDK avec tous les réglages. Pour la plupart des apps,
+ * `start` suffit. À appeler une fois, au démarrage de l'application.
  *
  * @example
  * ```ts
  * await configure({
  *   sdkKey: 'ap_…',
- *   appId: 'rE7LNg…',
- *   restApiKey: '…',
  *   appVersion: '2.1.0',
  *   externalUserId: user?.id,
  *   referralCode: storedReferralCode,   // facultatif

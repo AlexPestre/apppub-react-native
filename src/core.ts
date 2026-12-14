@@ -1,4 +1,4 @@
-import { ParseClient, AppPubError } from './client';
+import { ParseClient, AppPubError, DEFAULT_APP_ID, DEFAULT_REST_API_KEY } from './client';
 import { MemoryStorage, KEYS, getOrCreateDeviceId } from './storage';
 import type {
   AppPubConfig,
@@ -10,7 +10,7 @@ import type {
   StorageAdapter,
 } from './types';
 
-export const SDK_VERSION = '0.2.0';
+export const SDK_VERSION = '0.3.0';
 
 /**
  * Cœur du SDK, sans aucune dépendance React Native.
@@ -66,8 +66,8 @@ export class AppPubCore {
 
     this.config = config;
     this.client = new ParseClient({
-      appId: config.appId,
-      restApiKey: config.restApiKey,
+      appId: config.appId || DEFAULT_APP_ID,
+      restApiKey: config.restApiKey || DEFAULT_REST_API_KEY,
       serverUrl: config.serverUrl,
       timeoutMs: config.timeoutMs,
       debug: config.debug,

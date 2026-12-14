@@ -8,13 +8,13 @@ export interface AppPubConfig {
   /** Clé publique de la PublisherApp, créée depuis l'app web AppPub. */
   sdkKey: string;
 
-  /** App ID Back4App de l'application AppPub. */
-  appId: string;
+  /** App ID de la régie. Par défaut celui d'AppPub : inutile de le fournir. */
+  appId?: string;
 
-  /** REST API key Back4App de l'application AppPub. */
-  restApiKey: string;
+  /** Clé REST de la régie. Par défaut celle d'AppPub : inutile de la fournir. */
+  restApiKey?: string;
 
-  /** URL du Parse Server. Par défaut : https://parseapi.back4app.com */
+  /** Adresse du serveur. Par défaut le relais https://api.apppub.fr */
   serverUrl?: string;
 
   /** Identifiant utilisateur côté app hôte. Doit correspondre au referrerId ReferralKit. */
